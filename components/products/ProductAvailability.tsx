@@ -1,0 +1,1 @@
+export default function ProductAvailability() { return null; }

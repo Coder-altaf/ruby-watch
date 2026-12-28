@@ -1,0 +1,1 @@
+export default function BannerSlider() { return null; }

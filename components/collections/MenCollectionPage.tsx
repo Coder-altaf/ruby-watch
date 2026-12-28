@@ -1,0 +1,1 @@
+export default function MenCollectionPage() { return null; }

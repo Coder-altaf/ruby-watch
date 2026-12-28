@@ -1,13 +1,19 @@
 import type { NextConfig } from "next";
+import path from "node:path";
+
+// ==========================================
+// RUBY WATCH - NEXT.JS CONFIGURATION
+// ==========================================
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
+
+  cacheComponents: false,
+
+  partialPrefetching: false,
+
   turbopack: {
+    root: path.resolve(process.cwd()),
+
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

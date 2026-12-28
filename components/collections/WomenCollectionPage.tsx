@@ -1,0 +1,1 @@
+export default function WomenCollectionPage() { return null; }

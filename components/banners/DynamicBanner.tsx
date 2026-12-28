@@ -1,0 +1,1 @@
+export default function DynamicBanner() { return null; }

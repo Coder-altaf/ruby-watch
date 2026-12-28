@@ -1,0 +1,88 @@
+import type { Attribute } from "@/types/attribute";
+
+export const watchFilters: Attribute[] = [
+  {
+    id: "attr-watch-001",
+    name: "Dial Shape",
+    slug: "dial-shape",
+    type: "checkbox",
+    categoryIds: ["cat-001"],
+    options: [
+      { id: "round", label: "Round", value: "round" },
+      { id: "square", label: "Square", value: "square" },
+      { id: "rectangle", label: "Rectangle", value: "rectangle" },
+      { id: "oval", label: "Oval", value: "oval" },
+    ],
+    isActive: true,
+    isFilterable: true,
+    sortOrder: 1,
+  },
+  {
+    id: "attr-watch-002",
+    name: "Movement",
+    slug: "movement",
+    type: "checkbox",
+    categoryIds: ["cat-001"],
+    options: [
+      { id: "quartz", label: "Quartz", value: "quartz" },
+      { id: "automatic", label: "Automatic", value: "automatic" },
+      { id: "mechanical", label: "Mechanical", value: "mechanical" },
+      { id: "digital", label: "Digital", value: "digital" },
+    ],
+    isActive: true,
+    isFilterable: true,
+    sortOrder: 2,
+  },
+  {
+    id: "attr-watch-003",
+    name: "Strap Material",
+    slug: "strap-material",
+    type: "checkbox",
+    categoryIds: ["cat-001"],
+    options: [
+      { id: "leather", label: "Leather", value: "leather" },
+      { id: "steel", label: "Stainless Steel", value: "steel" },
+      { id: "silicone", label: "Silicone", value: "silicone" },
+      { id: "metal", label: "Metal", value: "metal" },
+      { id: "fabric", label: "Fabric", value: "fabric" },
+    ],
+    isActive: true,
+    isFilterable: true,
+    sortOrder: 3,
+  },
+  {
+    id: "attr-watch-004",
+    name: "Water Resistance",
+    slug: "water-resistance",
+    type: "checkbox",
+    categoryIds: ["cat-001"],
+    options: [
+      { id: "none", label: "Not Water Resistant", value: "none" },
+      { id: "30m", label: "30 Meters", value: "30m" },
+      { id: "50m", label: "50 Meters", value: "50m" },
+      { id: "100m", label: "100 Meters", value: "100m" },
+      { id: "200m", label: "200 Meters", value: "200m" },
+    ],
+    isActive: true,
+    isFilterable: true,
+    sortOrder: 4,
+  },
+  {
+    id: "attr-watch-005",
+    name: "Display Type",
+    slug: "display-type",
+    type: "checkbox",
+    categoryIds: ["cat-001"],
+    options: [
+      { id: "analog", label: "Analog", value: "analog" },
+      { id: "digital", label: "Digital", value: "digital" },
+      { id: "hybrid", label: "Hybrid", value: "hybrid" },
+      { id: "touchscreen", label: "Touchscreen", value: "touchscreen" },
+    ],
+    isActive: true,
+    isFilterable: true,
+    sortOrder: 5,
+  },
+];
+
+export default watchFilters;

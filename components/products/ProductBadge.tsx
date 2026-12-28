@@ -1,0 +1,1 @@
+export default function ProductBadge() { return null; }
