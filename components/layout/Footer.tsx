@@ -90,13 +90,28 @@ const categoryOrder = [
   "lights",
 ];
 
-// FIXED: Using IconType instead of LucideIcon
+// ==========================================
+// DEVELOPER CONFIGURATION
+// ==========================================
+
+const developerName = process.env.NEXT_PUBLIC_DEVELOPER_NAME || "Najim Khan";
+
+const developerPortfolioUrl =
+  process.env.NEXT_PUBLIC_DEVELOPER_PORTFOLIO_URL || "";
+
+// ==========================================
+// SOCIAL ICONS
+// ==========================================
 
 const socialIcons: Record<FooterSocialLink["platform"], IconType> = {
   instagram: Instagram,
   facebook: Facebook,
   youtube: Youtube,
 };
+
+// ==========================================
+// CUSTOMER BENEFITS
+// ==========================================
 
 const benefits = [
   {
@@ -184,6 +199,7 @@ export function getFooterCategoryLinks(
     const bIndex = categoryOrder.indexOf(b.id);
 
     const aOrder = aIndex === -1 ? 999 : aIndex;
+
     const bOrder = bIndex === -1 ? 999 : bIndex;
 
     return aOrder - bOrder || a.label.localeCompare(b.label);
@@ -208,6 +224,7 @@ export function getFooterSections(
     {
       id: "quick-links",
       title: "Quick Links",
+
       links: [
         {
           id: "about",
@@ -240,6 +257,7 @@ export function getFooterSections(
     {
       id: "support",
       title: "Customer Support",
+
       links: [
         {
           id: "contact",
@@ -272,6 +290,7 @@ export function getFooterSections(
     {
       id: "account",
       title: "My Account",
+
       links: [
         {
           id: "profile",
@@ -372,64 +391,26 @@ export function saveLocalNewsletterSubscriber(
 
 function FooterBenefits() {
   return (
-    <div
-      className="
-        border-b border-white/10
-        bg-[#151515]
-      "
-    >
-      <div
-        className="
-          mx-auto grid max-w-[1440px]
-          grid-cols-2 gap-6
-          px-4 py-8
-          sm:px-6
-          lg:grid-cols-4 lg:px-8
-        "
-      >
+    <div className="border-b border-white/10 bg-[#151515]">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-6 px-4 py-8 sm:px-6 lg:grid-cols-4 lg:px-8">
         {benefits.map((benefit) => {
           const Icon = benefit.icon;
 
           return (
             <div
               key={benefit.id}
-              className="
-                flex flex-col items-center
-                gap-3 text-center
-                sm:flex-row sm:text-left
-              "
+              className="flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left"
             >
-              <div
-                className="
-                  flex h-12 w-12
-                  shrink-0 items-center
-                  justify-center
-                  rounded-full
-                  border border-[#D4A64E]/30
-                  bg-[#D4A64E]/5
-                  text-[#D4A64E]
-                "
-              >
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#D4A64E]/30 bg-[#D4A64E]/5 text-[#D4A64E]">
                 <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
               </div>
 
               <div>
-                <h3
-                  className="
-                    text-sm font-semibold
-                    text-white
-                  "
-                >
+                <h3 className="text-sm font-semibold text-white">
                   {benefit.title}
                 </h3>
 
-                <p
-                  className="
-                    mt-1 text-xs
-                    leading-relaxed
-                    text-gray-400
-                  "
-                >
+                <p className="mt-1 text-xs leading-relaxed text-gray-400">
                   {benefit.description}
                 </p>
               </div>
@@ -452,12 +433,7 @@ function FooterLinkSection({ section }: { section: FooterSection }) {
 
   return (
     <section>
-      <h3
-        className="
-          mb-5 text-sm font-semibold
-          tracking-wide text-[#D4A64E]
-        "
-      >
+      <h3 className="mb-5 text-sm font-semibold tracking-wide text-[#D4A64E]">
         {section.title}
       </h3>
 
@@ -466,27 +442,12 @@ function FooterLinkSection({ section }: { section: FooterSection }) {
           <li key={link.id}>
             <Link
               href={link.href}
-              className="
-                group inline-flex
-                items-start gap-1.5
-                text-sm leading-relaxed
-                text-gray-400
-                transition-colors
-                hover:text-[#D4A64E]
-                focus-visible:outline-2
-                focus-visible:outline-[#D4A64E]
-              "
+              className="group inline-flex items-start gap-1.5 text-sm leading-relaxed text-gray-400 transition-colors hover:text-[#D4A64E] focus-visible:outline-2 focus-visible:outline-[#D4A64E]"
             >
               <ChevronRight
                 size={13}
                 aria-hidden="true"
-                className="
-                  mt-1 shrink-0
-                  text-[#D4A64E]/70
-                  transition-transform
-                  group-hover:translate-x-0.5
-                  motion-reduce:transform-none
-                "
+                className="mt-1 shrink-0 text-[#D4A64E]/70 transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none"
               />
 
               {link.label}
@@ -511,13 +472,7 @@ function FooterSocialLinks({ links }: { links: FooterSocialLink[] }) {
 
   return (
     <div className="mt-6">
-      <h3
-        className="
-          mb-3 text-xs font-semibold
-          uppercase tracking-widest
-          text-[#D4A64E]
-        "
-      >
+      <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#D4A64E]">
         Follow Us
       </h3>
 
@@ -532,17 +487,7 @@ function FooterSocialLinks({ links }: { links: FooterSocialLink[] }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Ruby Watch on ${link.platform}`}
-              className="
-                flex h-10 w-10
-                items-center justify-center
-                rounded-full
-                border border-white/15
-                text-[#D4A64E]
-                transition-colors
-                hover:border-[#D4A64E]
-                hover:bg-[#D4A64E]
-                hover:text-[#0D0D0D]
-              "
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#D4A64E] transition-colors hover:border-[#D4A64E] hover:bg-[#D4A64E] hover:text-[#0D0D0D]"
             >
               <Icon size={18} />
             </a>
@@ -567,20 +512,9 @@ function FooterContactInfo({ contact }: { contact: FooterContact }) {
       {contact.email && (
         <a
           href={`mailto:${contact.email}`}
-          className="
-            flex items-start gap-3
-            break-all text-sm
-            text-gray-400
-            hover:text-[#D4A64E]
-          "
+          className="flex items-start gap-3 break-all text-sm text-gray-400 hover:text-[#D4A64E]"
         >
-          <Mail
-            size={17}
-            className="
-              mt-0.5 shrink-0
-              text-[#D4A64E]
-            "
-          />
+          <Mail size={17} className="mt-0.5 shrink-0 text-[#D4A64E]" />
 
           {contact.email}
         </a>
@@ -589,38 +523,17 @@ function FooterContactInfo({ contact }: { contact: FooterContact }) {
       {contact.phone && (
         <a
           href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
-          className="
-            flex items-center gap-3
-            text-sm text-gray-400
-            hover:text-[#D4A64E]
-          "
+          className="flex items-center gap-3 text-sm text-gray-400 hover:text-[#D4A64E]"
         >
-          <Phone
-            size={17}
-            className="
-              shrink-0 text-[#D4A64E]
-            "
-          />
+          <Phone size={17} className="shrink-0 text-[#D4A64E]" />
 
           {contact.phone}
         </a>
       )}
 
       {contact.address && (
-        <div
-          className="
-            flex items-start gap-3
-            text-sm leading-relaxed
-            text-gray-400
-          "
-        >
-          <MapPin
-            size={18}
-            className="
-              mt-0.5 shrink-0
-              text-[#D4A64E]
-            "
-          />
+        <div className="flex items-start gap-3 text-sm leading-relaxed text-gray-400">
+          <MapPin size={18} className="mt-0.5 shrink-0 text-[#D4A64E]" />
 
           {contact.address}
         </div>
@@ -639,9 +552,16 @@ function FooterNewsletter({
   onSubscribe?: FooterProps["onSubscribe"];
 }) {
   const [email, setEmail] = useState("");
+
   const [loading, setLoading] = useState(false);
+
   const [message, setMessage] = useState("");
+
   const [error, setError] = useState("");
+
+  // ========================================
+  // HANDLE NEWSLETTER SUBMIT
+  // ========================================
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -655,6 +575,7 @@ function FooterNewsletter({
 
     if (!isValidEmail(normalizedEmail)) {
       setError("Please enter a valid email address.");
+
       return;
     }
 
@@ -684,102 +605,39 @@ function FooterNewsletter({
   }
 
   return (
-    <section
-      className="
-        border-y border-white/10
-        bg-[#151515]
-      "
-    >
-      <div
-        className="
-          mx-auto flex max-w-[1440px]
-          flex-col gap-6
-          px-4 py-8
-          sm:px-6
-          lg:flex-row lg:items-center
-          lg:justify-between lg:px-8
-        "
-      >
-        {/* Newsletter Heading */}
+    <section className="border-y border-white/10 bg-[#151515]">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-4 py-8 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        {/* NEWSLETTER HEADING */}
 
-        <div
-          className="
-            flex items-center gap-4
-          "
-        >
-          <div
-            className="
-              hidden h-14 w-14
-              shrink-0 items-center
-              justify-center
-              rounded-full
-              border border-[#D4A64E]/30
-              bg-[#D4A64E]/10
-              text-[#D4A64E]
-              sm:flex
-            "
-          >
+        <div className="flex items-center gap-4">
+          <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#D4A64E]/30 bg-[#D4A64E]/10 text-[#D4A64E] sm:flex">
             <Mail size={26} strokeWidth={1.5} />
           </div>
 
           <div>
-            <p
-              className="
-                text-[10px] font-semibold
-                uppercase tracking-[0.2em]
-                text-[#D4A64E]
-              "
-            >
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D4A64E]">
               Ruby Watch Newsletter
             </p>
 
-            <h2
-              className="
-                mt-1 font-serif
-                text-2xl font-semibold
-                text-white sm:text-3xl
-              "
-            >
+            <h2 className="mt-1 font-serif text-2xl font-semibold text-white sm:text-3xl">
               Stay in Style
             </h2>
 
-            <p
-              className="
-                mt-2 text-sm
-                text-gray-400
-              "
-            >
+            <p className="mt-2 text-sm text-gray-400">
               Discover new arrivals, collections and exclusive offers.
             </p>
           </div>
         </div>
 
-        {/* Newsletter Form */}
+        {/* NEWSLETTER FORM */}
 
         <div className="w-full lg:max-w-lg">
           <form
             onSubmit={handleSubmit}
-            className="
-              flex flex-col gap-3
-              sm:flex-row
-            "
+            className="flex flex-col gap-3 sm:flex-row"
           >
-            <div
-              className="
-                flex min-w-0 flex-1
-                items-center gap-3
-                rounded-lg
-                border border-white/15
-                bg-[#222222] px-4
-                focus-within:border-[#D4A64E]
-              "
-            >
-              <Mail
-                size={18}
-                className="
-                  shrink-0 text-gray-500
-                "
-              />
+            <div className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-white/15 bg-[#222222] px-4 focus-within:border-[#D4A64E]">
+              <Mail size={18} className="shrink-0 text-gray-500" />
 
               <input
                 type="email"
@@ -796,32 +654,16 @@ function FooterNewsletter({
                   setError("");
                   setMessage("");
                 }}
-                className="
-                  h-12 w-full min-w-0
-                  bg-transparent
-                  text-sm text-white
-                  outline-none
-                  placeholder:text-gray-500
-                  disabled:opacity-60
-                "
+                className="h-12 w-full min-w-0 bg-transparent text-sm text-white outline-none placeholder:text-gray-500 disabled:opacity-60"
               />
             </div>
+
+            {/* SUBSCRIBE BUTTON */}
 
             <button
               type="submit"
               disabled={loading}
-              className="
-                flex h-12 shrink-0
-                items-center justify-center
-                gap-2 rounded-lg
-                bg-[#D4A64E]
-                px-6 text-sm font-bold
-                text-[#0D0D0D]
-                transition-colors
-                hover:bg-[#E5BB70]
-                disabled:cursor-not-allowed
-                disabled:opacity-60
-              "
+              className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#D4A64E] px-6 text-sm font-bold text-[#0D0D0D] transition-colors hover:bg-[#E5BB70] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? (
                 <>
@@ -837,14 +679,12 @@ function FooterNewsletter({
             </button>
           </form>
 
+          {/* SUCCESS MESSAGE */}
+
           {message && (
             <p
               role="status"
-              className="
-                mt-3 flex items-start
-                gap-2 text-xs
-                text-green-400
-              "
+              className="mt-3 flex items-start gap-2 text-xs text-green-400"
             >
               <CheckCircle2 size={15} className="shrink-0" />
 
@@ -852,13 +692,12 @@ function FooterNewsletter({
             </p>
           )}
 
+          {/* ERROR MESSAGE */}
+
           {error && (
             <p
               role="alert"
-              className="
-                mt-3 flex items-start
-                gap-2 text-xs text-red-400
-              "
+              className="mt-3 flex items-start gap-2 text-xs text-red-400"
             >
               <AlertCircle size={15} className="shrink-0" />
 
@@ -866,20 +705,13 @@ function FooterNewsletter({
             </p>
           )}
 
-          <p
-            className="
-              mt-3 text-[11px]
-              leading-relaxed
-              text-gray-500
-            "
-          >
+          {/* PRIVACY POLICY */}
+
+          <p className="mt-3 text-[11px] leading-relaxed text-gray-500">
             By subscribing, you agree to our{" "}
             <Link
               href="/privacy-policy"
-              className="
-                text-[#D4A64E]
-                hover:underline
-              "
+              className="text-[#D4A64E] hover:underline"
             >
               Privacy Policy
             </Link>
@@ -888,6 +720,38 @@ function FooterNewsletter({
         </div>
       </div>
     </section>
+  );
+}
+
+// ==========================================
+// DEVELOPER CREDIT COMPONENT
+// ==========================================
+
+function FooterDeveloperCredit() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-gray-400">
+      <span>Designed &amp; Developed by</span>
+
+      {developerPortfolioUrl.startsWith("https://") ? (
+        <a
+          href={developerPortfolioUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${developerName}'s portfolio`}
+          className="group inline-flex items-center gap-1 font-semibold text-[#D4A64E] transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-[#D4A64E]"
+        >
+          {developerName}
+
+          <ArrowRight
+            size={13}
+            aria-hidden="true"
+            className="shrink-0 transition-transform motion-safe:group-hover:translate-x-1"
+          />
+        </a>
+      ) : (
+        <span className="font-semibold text-[#D4A64E]">{developerName}</span>
+      )}
+    </div>
   );
 }
 
@@ -913,13 +777,7 @@ export function Footer({
   const footerSections = sections ?? getFooterSections(products, categoryHref);
 
   return (
-    <footer
-      className={`
-        w-full bg-[#0D0D0D]
-        text-white
-        ${className}
-      `}
-    >
+    <footer className={`w-full bg-[#0D0D0D] text-white ${className}`}>
       {/* ==================================
           CUSTOMER BENEFITS
       ================================== */}
@@ -936,96 +794,54 @@ export function Footer({
           MAIN FOOTER CONTENT
       ================================== */}
 
-      <div
-        className="
-          mx-auto max-w-[1440px]
-          px-4 py-12
-          sm:px-6
-          lg:px-8 lg:py-16
-        "
-      >
-        <div
-          className="
-            grid grid-cols-1
-            gap-10
-            xl:grid-cols-12
-          "
-        >
-          {/* Brand Information */}
+      <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 xl:grid-cols-12">
+          {/* BRAND INFORMATION */}
 
           <section className="xl:col-span-3">
-            <Link
-              href="/"
-              className="
-                inline-flex items-center
-                gap-3
-              "
-            >
+            <Link href="/" className="inline-flex items-center gap-3">
               <Crown size={42} strokeWidth={1.4} className="text-[#D4A64E]" />
 
               <div>
-                <p
-                  className="
-                    font-serif text-2xl
-                    font-semibold
-                    tracking-widest
-                    text-[#D4A64E]
-                  "
-                >
+                <p className="font-serif text-2xl font-semibold tracking-widest text-[#D4A64E]">
                   RUBY WATCH
                 </p>
 
-                <p
-                  className="
-                    mt-1 text-[9px]
-                    uppercase
-                    tracking-[0.2em]
-                    text-gray-400
-                  "
-                >
+                <p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-gray-400">
                   Timeless Style
                 </p>
               </div>
             </Link>
 
-            <p
-              className="
-                mt-5 max-w-sm
-                text-sm leading-7
-                text-gray-400
-              "
-            >
+            {/* BRAND DESCRIPTION */}
+
+            <p className="mt-5 max-w-sm text-sm leading-7 text-gray-400">
               Discover premium watches and lifestyle accessories designed to
               complement your everyday style.
             </p>
 
-            <p
-              className="
-                mt-3 text-xs
-                font-medium
-                tracking-wider
-                text-[#D4A64E]
-              "
-            >
+            {/* BRAND TAGLINE */}
+
+            <p className="mt-3 text-xs font-medium tracking-wider text-[#D4A64E]">
               Timeless Style. Everyday Elegance.
             </p>
 
+            {/* CONTACT INFORMATION */}
+
             {showContact && <FooterContactInfo contact={contact} />}
+
+            {/* SOCIAL MEDIA */}
 
             {showSocialLinks && <FooterSocialLinks links={socialLinks} />}
           </section>
 
-          {/* Footer Navigation */}
+          {/* ==================================
+              FOOTER NAVIGATION
+          ================================== */}
 
           <nav
             aria-label="Footer navigation"
-            className="
-              grid grid-cols-2
-              gap-x-5 gap-y-10
-              sm:grid-cols-4
-              xl:col-span-9
-              xl:gap-8
-            "
+            className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-4 xl:col-span-9 xl:gap-8"
           >
             {footerSections.map((section) => (
               <FooterLinkSection key={section.id} section={section} />
@@ -1039,77 +855,45 @@ export function Footer({
       ================================== */}
 
       <div className="border-t border-white/10">
-        <div
-          className="
-            mx-auto flex max-w-[1440px]
-            flex-col items-center
-            justify-between gap-4
-            px-4 py-6
-            text-center
-            sm:px-6
-            lg:flex-row lg:px-8
-            lg:text-left
-          "
-        >
-          <p
-            className="
-              text-xs leading-relaxed
-              text-gray-500
-            "
-          >
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 px-4 py-6 text-center sm:px-6 lg:flex-row lg:px-8 lg:text-left">
+          {/* COPYRIGHT */}
+
+          <p className="text-xs leading-relaxed text-gray-500">
             © {copyrightYear} Ruby Watch. All rights reserved.
           </p>
 
+          {/* LEGAL LINKS */}
+
           {showLegalLinks && (
-            <div
-              className="
-                flex flex-wrap
-                items-center
-                justify-center
-                gap-x-5 gap-y-3
-              "
-            >
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
               <Link
                 href="/privacy-policy"
-                className="
-                  text-xs text-gray-400
-                  hover:text-[#D4A64E]
-                "
+                className="text-xs text-gray-400 hover:text-[#D4A64E]"
               >
                 Privacy Policy
               </Link>
 
               <Link
                 href="/terms-conditions"
-                className="
-                  text-xs text-gray-400
-                  hover:text-[#D4A64E]
-                "
+                className="text-xs text-gray-400 hover:text-[#D4A64E]"
               >
-                Terms & Conditions
+                Terms &amp; Conditions
               </Link>
 
               <Link
                 href="/return-refund"
-                className="
-                  text-xs text-gray-400
-                  hover:text-[#D4A64E]
-                "
+                className="text-xs text-gray-400 hover:text-[#D4A64E]"
               >
-                Return & Refund
+                Return &amp; Refund
               </Link>
             </div>
           )}
 
-          <div
-            className="
-              flex items-center gap-2
-              text-xs text-gray-400
-            "
-          >
-            <Crown size={17} className="text-[#D4A64E]" />
-            Crafted for Your Lifestyle
-          </div>
+          {/* ==================================
+              DEVELOPER CREDIT
+          ================================== */}
+
+          <FooterDeveloperCredit />
         </div>
       </div>
     </footer>
